@@ -18,6 +18,7 @@ import {
   competitions,
   academics,
   extracurriculars,
+  internships,
 } from "./data/experiences/index";
 
 function App() {
@@ -32,6 +33,7 @@ function App() {
               <>
                 <PersonalInfo data={personalInfo("/en")} />
                 <Education title="Education" data={education("/en")} />
+                <Experiences title="Internships" data={internships("/en")} />
                 <Experiences title="Competitions" data={competitions("/en")} />
                 <Experiences title="Projects" data={projects("/en")} />
                 <Experiences
@@ -49,6 +51,7 @@ function App() {
               <>
                 <PersonalInfo data={personalInfo("/zh")} />
                 <Education title="教育程度" data={education("/zh")} />
+                <Experiences title="實習經歷" data={internships("/zh")} />
                 <Experiences title="比賽經歷" data={competitions("/zh")} />
                 <Experiences title="專案" data={projects("/zh")} />
                 <Experiences title="擔任過" data={extracurriculars("/zh")} />

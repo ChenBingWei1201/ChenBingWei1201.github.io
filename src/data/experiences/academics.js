@@ -37,8 +37,8 @@ const academicsEn = [
       },
       {
         text: "report",
-        url: "https://drive.google.com/file/d/144oRlS8njlkp5STMfdhdVxAfb2Yuu--h/view?usp=sharing"
-      }
+        url: "https://drive.google.com/file/d/144oRlS8njlkp5STMfdhdVxAfb2Yuu--h/view?usp=sharing",
+      },
     ],
     content: [
       "This is the Microsoft 3D reconstruction computer vision final project. In this project, we present a training-free, universal 3D reconstruction pipeline tailored to the 7-Scenes RGB-D dataset. Rather than relying on learned models or pre-trained networks, our approach stitches together established geometric and photometric techniques—keyframe selection, bilateral depth filtering, feature-based pose estimation (SIFT + PnP), and multi-scale ICP refinement—into a single, end-to-end framework. I was responsible for the whole codebase.",
