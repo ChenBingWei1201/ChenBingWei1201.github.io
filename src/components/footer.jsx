@@ -1,7 +1,7 @@
 import GithubURL from "../images/github.png";
-import FacebookURL from "../images/facebook.png";
+import XURL from "../images/x.png";
 import LinkedInURL from "../images/linkedin.png";
-import HackMDURL from "../images/hackmd.png";
+import FacebookURL from "../images/facebook.png";
 
 const icons = [
   {
@@ -10,14 +10,14 @@ const icons = [
     alt: "github link",
   },
   {
-    href: "https://hackmd.io/@Bing-Wei-Chen",
-    src: HackMDURL,
-    alt: "hackmd link",
-  },
-  {
     href: "https://www.linkedin.com/in/chenbingwei1201/",
     src: LinkedInURL,
     alt: "linkedin link",
+  },
+  {
+    href: "https://x.com/ChenBingWei1201",
+    src: XURL,
+    alt: "x link",
   },
   {
     href: "https://www.facebook.com/ChenBingWei.CBW/",
@@ -32,7 +32,7 @@ export default function Footer() {
       <div className="flex flex-row items-center justify-center">
         {icons.map((icon) => (
           <a href={icon.href} target="_blank" rel="noreferrer" key={icon.alt}>
-            <img src={icon.src} alt={icon.alt} className="w-9 m-2" />
+            <img src={icon.src} alt={icon.alt} className="w-9 m-2 rounded-md" />
           </a>
         ))}
       </div>
