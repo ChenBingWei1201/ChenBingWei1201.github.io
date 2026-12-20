@@ -27,7 +27,7 @@ const extracurricularsEn = [
   {
     title: "Synality CTO",
     highlight: "",
-    time: "Dec. 2024 - now",
+    time: "Dec. 2024 - Mar. 2025",
     link: [
       { text: "github-org", url: "https://github.com/Synality" },
       { text: "website", url: "https://synality-mvp2.vercel.app" },

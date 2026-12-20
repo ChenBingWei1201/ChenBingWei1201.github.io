@@ -1,10 +1,9 @@
 import PropTypes from "prop-types";
 import SplitLine from "./splitLine";
-import { useRef, useEffect, useState } from "react";
+import { Fragment, useRef, useEffect } from "react";
 
 export default function Experiences({ title: sectionTitle, data }) {
   const itemRefs = useRef([]); // Create an array of refs for each item
-  const [selectedIndex, setSelectedIndex] = useState(null); // State to track the selected item
 
   useEffect(() => {
     // Get the current URL fragment
@@ -27,7 +26,6 @@ export default function Experiences({ title: sectionTitle, data }) {
   const handleClick = (idx) => {
     // Update the URL fragment
     window.location.hash = data[idx].title.toLowerCase().replace(/ /g, "-");
-    setSelectedIndex(idx);
     itemRefs.current[idx]?.scrollIntoView({
       behavior: "smooth",
       block: "center",
@@ -46,9 +44,8 @@ export default function Experiences({ title: sectionTitle, data }) {
         };
 
         return (
-          <>
+          <Fragment key={idx}>
             <div
-              key={idx}
               tabIndex={0}
               ref={itemRef}
               onClick={() => handleClick(idx)}
@@ -56,7 +53,7 @@ export default function Experiences({ title: sectionTitle, data }) {
             >
               <div className="md:w-[20%] lg:w-[20%] xl:w-[20%] flex flex-col">
                 <h2 className="font-sans text-lg">{title}</h2>
-                {highlight !== "" && (
+                {highlight && (
                   <p className="text-left font-sans text-sm text-orange-800 font-bold w-11/12">
                     {highlight}
                   </p>
@@ -68,7 +65,7 @@ export default function Experiences({ title: sectionTitle, data }) {
                       <br />
                       Links:{" "}
                       {link.map(({ text, url }) => (
-                        <>
+                        <Fragment key={url}>
                           <a
                             target="_blank"
                             href={url}
@@ -78,7 +75,7 @@ export default function Experiences({ title: sectionTitle, data }) {
                             {text}
                           </a>
                           &nbsp;&nbsp;
-                        </>
+                        </Fragment>
                       ))}
                     </>
                   )}
@@ -87,24 +84,19 @@ export default function Experiences({ title: sectionTitle, data }) {
               <div className="md:w-[80%] lg:w-[80%] xl:w-[80%] flex flex-col justify-between">
                 <p className="text-left font-sans text-sm text-neutral-800">
                   {content.map((row, idx) => (
-                    <>
+                    <Fragment key={idx}>
                       {row}
                       {idx < content.length - 1 && <br />}
-                    </>
+                    </Fragment>
                   ))}
                 </p>
                 <p className="text-left font-sans text-sm text-neutral-500 mt-1">
-                  {tags.map((tag, idx) => (
-                    <>
-                      {tag}
-                      {idx < tags.length - 1 && " | "}
-                    </>
-                  ))}
+                  {tags.join(" | ")}
                 </p>
               </div>
             </div>
-            {idx < data.length && <SplitLine weight="200" />}
-          </>
+            <SplitLine />
+          </Fragment>
         );
       })}
     </div>

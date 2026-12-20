@@ -14,7 +14,7 @@ export default function Skills({ data, title }) {
             className="flex items-center h-fit w-fit rounded-xl border-gray-400 border p-2 mr-3 mb-2"
           >
             <img
-              src={`assets/image/${icon}`}
+              src={`/assets/image/${icon}`}
               alt={title}
               className="h-8 mr-2"
             />

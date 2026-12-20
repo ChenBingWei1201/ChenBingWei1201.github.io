@@ -9,6 +9,7 @@ import Education from "./components/education";
 import Experiences from "./components/experiences";
 import Skills from "./components/skills";
 import Footer from "./components/footer";
+import PropTypes from "prop-types";
 
 import { personalInfo } from "./data/personal_info";
 import { education } from "./data/education";
@@ -21,45 +22,62 @@ import {
   internships,
 } from "./data/experiences/index";
 
+const titles = {
+  "/en": {
+    education: "Education",
+    internships: "Internships",
+    competitions: "Competitions",
+    projects: "Projects",
+    extracurriculars: "Extracurriculars",
+    academics: "Academics",
+    skills: "Technical Skills",
+  },
+  "/zh": {
+    education: "教育程度",
+    internships: "實習經歷",
+    competitions: "比賽經歷",
+    projects: "專案",
+    extracurriculars: "擔任過",
+    academics: "學術研究",
+    skills: "使用之技術",
+  },
+};
+
+const experienceSections = {
+  internships,
+  competitions,
+  projects,
+  extracurriculars,
+  academics,
+};
+
+function Page({ route }) {
+  const t = titles[route];
+  return (
+    <>
+      <PersonalInfo data={personalInfo(route)} />
+      <Education title={t.education} data={education(route)} />
+      {Object.entries(experienceSections).map(([key, getData]) => (
+        <Experiences key={key} title={t[key]} data={getData(route)} />
+      ))}
+      <Skills title={t.skills} data={skills} />
+    </>
+  );
+}
+
+Page.propTypes = {
+  route: PropTypes.oneOf(Object.keys(titles)).isRequired,
+};
+
 function App() {
   return (
     <div className="h-full flex flex-col items-center justify-center">
       <Router>
         <Routes>
           <Route path="/" element={<Navigate replace to="/en" />} />
-          <Route
-            path="/en"
-            element={
-              <>
-                <PersonalInfo data={personalInfo("/en")} />
-                <Education title="Education" data={education("/en")} />
-                <Experiences title="Internships" data={internships("/en")} />
-                <Experiences title="Competitions" data={competitions("/en")} />
-                <Experiences title="Projects" data={projects("/en")} />
-                <Experiences
-                  title="Extracurriculars"
-                  data={extracurriculars("/en")}
-                />
-                <Experiences title="Academics" data={academics("/en")} />
-                <Skills title="Technical Skills" data={skills} />
-              </>
-            }
-          />
-          <Route
-            path="/zh"
-            element={
-              <>
-                <PersonalInfo data={personalInfo("/zh")} />
-                <Education title="教育程度" data={education("/zh")} />
-                <Experiences title="實習經歷" data={internships("/zh")} />
-                <Experiences title="比賽經歷" data={competitions("/zh")} />
-                <Experiences title="專案" data={projects("/zh")} />
-                <Experiences title="擔任過" data={extracurriculars("/zh")} />
-                <Experiences title="學術研究" data={academics("/zh")} />
-                <Skills title="使用之技術" data={skills} />
-              </>
-            }
-          />
+          {Object.keys(titles).map((route) => (
+            <Route key={route} path={route} element={<Page route={route} />} />
+          ))}
           <Route
             path="*"
             element={

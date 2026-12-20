@@ -20,7 +20,7 @@ const icons = [
     alt: "x link",
   },
   {
-    href: "https://www.facebook.com/ChenBingWei.CBW/",
+    href: "https://www.facebook.com/ChenBingWei1201",
     src: FacebookURL,
     alt: "facebook link",
   },
@@ -36,7 +36,9 @@ export default function Footer() {
           </a>
         ))}
       </div>
-      <p className="text-base">© 2024 Bing-Wei, Chen (陳秉緯)</p>
+      <p className="text-base">
+        © {new Date().getFullYear()} Bing-Wei, Chen (陳秉緯)
+      </p>
     </footer>
   );
 }

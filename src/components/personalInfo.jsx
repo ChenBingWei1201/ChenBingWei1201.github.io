@@ -18,7 +18,7 @@ export default function PersonalInfo({ data }) {
     <div className="flex items-center justify-center h-fit w-11/12 my-4 flex-col xl:flex-row lg:flex-row md:flex-row sm:flex-col">
       <div className="flex flex-col items-start justify-center xl:w-[20%] lg:w-[20%] md:w-[20%] sm:w-full xl:mr-5 lg:mr-5 md:mr-5 sm:mr-0">
         <img
-          src="me.png"
+          src="/me.png"
           alt="Bing-Wei, Chen (陳秉緯)"
           className="rounded-full bg-white shadow-2xl aspect-square w-40 h-40"
         />

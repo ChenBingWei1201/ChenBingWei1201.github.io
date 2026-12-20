@@ -5,6 +5,7 @@
 @layer base {
   @font-face {
     font-family: "Noto Sans TC";
-    src: URL("./font/NotoSansTC-Medium.ttf") format("truetype");
+    src: url("./font/NotoSansTC-Medium.ttf") format("truetype");
+    font-display: swap;
   }
 }

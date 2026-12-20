@@ -118,6 +118,20 @@ const projectsEn = [
     ],
     tags: ["Expo", "Supabase", "MediaPipe", "Raspberry Pi"],
   },
+  {
+    title: "EEG MiniGolf",
+    highlight: "",
+    time: "Apr. 2026 - Jun. 2026",
+    link: [
+      { text: "github", url: "https://github.com/ChenBingWei1201/MiniGolf" },
+      { text: "video", url: "https://www.youtube.com/watch?v=mGCUsP0w5WU" },
+      { text: "slides", url: "/assets/pdf/eeg-minigolf-proposal.pdf" },
+    ],
+    content: [
+      "Final project for the Biomedical Engineering Lab, Spring 2026 at NTUEE. A brain-computer interface mini golf game that lets people with limited mobility play using only brain waves from a wearable BrainLink EEG headset: a blink locks the aiming direction, focus charges the swing power, and relaxation releases the shot. We trained an MLP classifier on time- and frequency-domain EEG features from an 18-subject dataset with leave-one-subject-out (LOSO) cross-validation, and built a real-time pipeline with a BCI state machine that suppresses false triggers, on top of a Pygame mini golf game with a custom 2D physics engine.",
+    ],
+    tags: ["Python", "EEG", "BCI", "Scikit-learn", "Pygame"],
+  },
 ];
 
 const projectsZh = [
@@ -251,6 +265,20 @@ const projectsZh = [
       "這是台大電機十選二實驗（網路與多媒體）課程的期末專案。我們使用 MediaPipe 透過 Pi Cam 來追蹤使用者的用藥情況，並將數據存入 Supabase。我們還使用 React Native Expo Router 開發應用程式，以顯示使用者的用藥記錄，並在使用者設定的時間區間內提醒其服藥。我負責該應用的全端開發。",
     ],
     tags: ["Expo", "Supabase", "MediaPipe", "Raspberry Pi"],
+  },
+  {
+    title: "EEG MiniGolf",
+    highlight: "",
+    time: "2026 年 4 月 - 2026 年 6 月",
+    link: [
+      { text: "github", url: "https://github.com/ChenBingWei1201/MiniGolf" },
+      { text: "影片", url: "https://www.youtube.com/watch?v=mGCUsP0w5WU" },
+      { text: "簡報", url: "/assets/pdf/eeg-minigolf-proposal.pdf" },
+    ],
+    content: [
+      "這是 2026 年春季在台大電機系修讀的生醫工程實驗課程的期末專案。我們開發了一款以腦機介面操控的迷你高爾夫遊戲，讓肢體不便者僅透過穿戴式 BrainLink EEG 裝置的腦波即可遊玩：眨眼鎖定方向、專注蓄力、放鬆揮桿。我們從 EEG 訊號擷取時域與頻域特徵，以 18 人資料集訓練 MLP 分類器並進行 LOSO 交叉驗證，並建立即時預測流程與可抑制誤觸發的 BCI 狀態機，整合至具有自製 2D 物理引擎的 Pygame 遊戲中。",
+    ],
+    tags: ["Python", "EEG", "BCI", "Scikit-learn", "Pygame"],
   },
 ];
 
