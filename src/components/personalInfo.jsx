@@ -1,10 +1,29 @@
 import { useNavigate, useLocation } from "react-router-dom";
 import PropTypes from "prop-types";
+import { useState } from "react";
 
 export default function PersonalInfo({ data }) {
   const location = useLocation();
   const route = location.pathname;
   const navigate = useNavigate();
+  const [dark, setDark] = useState(() =>
+    document.documentElement.classList.contains("dark"),
+  );
+
+  const themeLabel =
+    route === "/zh"
+      ? dark
+        ? "切換至淺色模式"
+        : "切換至深色模式"
+      : dark
+        ? "Switch to light mode"
+        : "Switch to dark mode";
+
+  const toggleTheme = () => {
+    document.documentElement.classList.toggle("dark", !dark);
+    localStorage.setItem("theme", dark ? "light" : "dark");
+    setDark(!dark);
+  };
 
   const handleLanguageClick = () => {
     if (route === "/en") {
@@ -31,7 +50,7 @@ export default function PersonalInfo({ data }) {
           {data.map(([key, value]) => (
             <p
               key={key}
-              className="text-sm sm:text-sm md:text-base lg:text-base xl:text-base font-sans text-neutral-500 m-1"
+              className="text-sm sm:text-sm md:text-base lg:text-base xl:text-base font-sans text-neutral-500 dark:text-neutral-400 m-1"
             >
               <span className="font-semibold">{key}:</span>{" "}
               {value.includes("https") ? (
@@ -48,9 +67,35 @@ export default function PersonalInfo({ data }) {
               )}
             </p>
           ))}
-          <p className="text-sm font-sans text-neutral-500 m-1 font-semibold">
+          <p className="flex items-center gap-3 text-sm font-sans text-neutral-500 dark:text-neutral-400 m-1 font-semibold">
             <button onClick={handleLanguageClick}>
               {route === "/zh" ? "Switch Language" : "切換語言"}
+            </button>
+            <button
+              onClick={toggleTheme}
+              aria-label={themeLabel}
+              title={themeLabel}
+              className="hover:text-neutral-800 dark:hover:text-neutral-100"
+            >
+              <svg
+                className="w-5 h-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                {dark ? (
+                  <>
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                  </>
+                ) : (
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                )}
+              </svg>
             </button>
           </p>
         </div>

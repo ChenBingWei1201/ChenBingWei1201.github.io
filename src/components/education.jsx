@@ -4,7 +4,9 @@ export default function Education({ data, title }) {
   return (
     <div className="flex justify-center w-11/12 my-2 sm:flex-col md:flex-col lg:flex-row xl:flex-row flex-col">
       <div className="w-full md:w-full lg:w-[21%] flex flex-col items-start justify-start">
-        <h2 className="font-sans text-xl mb-2 text-cyan-700">{title}</h2>
+        <h2 className="font-sans text-xl mb-2 text-cyan-700 dark:text-cyan-400">
+          {title}
+        </h2>
       </div>
       <div className="w-[80%] flex flex-col items-start justify-center">
         {data.map(({ time, content }) => (

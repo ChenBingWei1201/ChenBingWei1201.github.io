@@ -36,7 +36,9 @@ export default function Experiences({ title: sectionTitle, data }) {
   return (
     <div className="flex flex-col items-end justify-center h-fit w-11/12 my-2 mx-auto">
       <div className="w-full flex flex-col items-start justify-start">
-        <h2 className="font-sans text-xl text-cyan-700">{sectionTitle}</h2>
+        <h2 className="font-sans text-xl text-cyan-700 dark:text-cyan-400">
+          {sectionTitle}
+        </h2>
       </div>
       {data.map(({ title, highlight, time, link, content, tags }, idx) => {
         const itemRef = (el) => {
@@ -54,11 +56,11 @@ export default function Experiences({ title: sectionTitle, data }) {
               <div className="md:w-[20%] lg:w-[20%] xl:w-[20%] flex flex-col">
                 <h2 className="font-sans text-lg">{title}</h2>
                 {highlight && (
-                  <p className="text-left font-sans text-sm text-orange-800 font-bold w-11/12">
+                  <p className="text-left font-sans text-sm text-orange-800 dark:text-orange-400 font-bold w-11/12">
                     {highlight}
                   </p>
                 )}
-                <p className="text-left align-top font-sans text-sm text-neutral-500 pr-2">
+                <p className="text-left align-top font-sans text-sm text-neutral-500 dark:text-neutral-400 pr-2">
                   {time}
                   {link.length > 0 && (
                     <>
@@ -82,7 +84,7 @@ export default function Experiences({ title: sectionTitle, data }) {
                 </p>
               </div>
               <div className="md:w-[80%] lg:w-[80%] xl:w-[80%] flex flex-col justify-between">
-                <p className="text-left font-sans text-sm text-neutral-800">
+                <p className="text-left font-sans text-sm text-neutral-800 dark:text-neutral-200">
                   {content.map((row, idx) => (
                     <Fragment key={idx}>
                       {row}
@@ -90,7 +92,7 @@ export default function Experiences({ title: sectionTitle, data }) {
                     </Fragment>
                   ))}
                 </p>
-                <p className="text-left font-sans text-sm text-neutral-500 mt-1">
+                <p className="text-left font-sans text-sm text-neutral-500 dark:text-neutral-400 mt-1">
                   {tags.join(" | ")}
                 </p>
               </div>

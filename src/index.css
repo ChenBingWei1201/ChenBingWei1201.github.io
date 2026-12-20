@@ -3,6 +3,12 @@
 @tailwind utilities;
 
 @layer base {
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-white text-neutral-900 dark:bg-neutral-900 dark:text-neutral-100;
+  }
   @font-face {
     font-family: "Noto Sans TC";
     src: url("./font/NotoSansTC-Medium.ttf") format("truetype");
